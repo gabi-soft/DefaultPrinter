@@ -1,6 +1,4 @@
-﻿using System.Management;
-using System.Runtime.InteropServices;
-using System.Windows;
+﻿using System.Windows;
 
 namespace DefaultPrinter;
 
@@ -13,29 +11,16 @@ public partial class MainWindow
     {
         InitializeComponent();
 
-        var defaultPrinter = "";
-        List<string> printers = [];
-        var printerQuery = new ManagementObjectSearcher("SELECT * from Win32_Printer");
+        var printers = PrinterService.GetPrinters();
 
-        foreach (var printer in printerQuery.Get())
-        {
-            var name = (string) printer.GetPropertyValue("Name");
-            if ((bool) printer.GetPropertyValue("Default"))
-                defaultPrinter = name;
-            printers.Add(name);
-        }
-
-        Printers.ItemsSource = printers;
-        Printers.SelectedValue = defaultPrinter;
+        Printers.ItemsSource = printers.Select(p => p.Name).ToList();
+        Printers.SelectedValue = printers.FirstOrDefault(p => p.IsDefault)?.Name;
         Valider.Click += ValidateOnClick;
     }
-    
-    [DllImport("winspool.drv", CharSet = CharSet.Auto, SetLastError = true)]
-    private static extern bool SetDefaultPrinter(string printer);
-    
+
     private void ValidateOnClick(object sender, RoutedEventArgs e)
     {
-        SetDefaultPrinter(Printers.SelectedValue.ToString() ?? "");
+        PrinterService.SetDefaultPrinter(Printers.SelectedValue.ToString() ?? "");
         Application.Current.Shutdown();
     }
 }
