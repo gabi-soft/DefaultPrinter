@@ -1,4 +1,4 @@
-name: Publish and Release .NET 8 Application
+name: Publish and Release .NET Framework 4.8 Application
 
 on:
   push:
@@ -17,13 +17,9 @@ jobs:
       uses: actions/setup-dotnet@v3
       with:
         dotnet-version: '8.0.x'
-        include-prerelease: true
 
-    - name: Restore dependencies
-      run: dotnet restore
-
-    - name: Publish application
-      run: dotnet publish -r win-x64 -p:PublishSingleFile=true --self-contained false -o ./publish
+    - name: Build application
+      run: dotnet build DefaultPrinter.csproj -c Release -o ./publish
 
     - name: Release
       uses: softprops/action-gh-release@v2

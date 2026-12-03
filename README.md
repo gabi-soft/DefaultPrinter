@@ -12,21 +12,16 @@ Cette application WPF permet de sélectionner et définir l'imprimante par défa
 
 ## Prérequis
 
-- Windows
-- [Runtime .NET 8 Desktop](https://dotnet.microsoft.com/download/dotnet/8.0) pour exécuter l'application
-- SDK .NET 8 (ou plus récent) pour la compiler
+- Pour exécuter l'application : Windows avec .NET Framework 4.8 ou plus récent, installé par défaut depuis Windows 10 version 1903 et sur Windows 11
+- Pour la compiler : SDK .NET 8 (ou plus récent)
 
 ## Compilation
 
 ```powershell
-dotnet build DefaultPrinter.csproj -c Release
+dotnet build DefaultPrinter.csproj -c Release -o ./publish
 ```
 
-Pour générer un exécutable en un seul fichier :
-
-```powershell
-dotnet publish DefaultPrinter.csproj -r win-x64 -p:PublishSingleFile=true --self-contained false -o ./publish
-```
+L'application se résume à un seul fichier, `publish/DefaultPrinter.exe`, sans runtime à installer ni DLL à distribuer.
 
 ## Publication
 
